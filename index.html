@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CYBER-GYM 2099 // Full-Body Training Simulator</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;900&family=Orbitron:wght@500;700;900&family=Philosopher:wght@400;700&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&family=Uncial+Antiqua&family=VT323&display=swap');
 
   :root {
     --bg-dark: #070913;
@@ -17,6 +17,13 @@
     --neon-amber: #ffbe0b;
     --text-main: #e2e8f0;
     --border-glow: rgba(0, 243, 255, 0.35);
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --ui-radius: 12px;
+    --btn-radius: 30px;
+    --card-texture: none;
+    --title-gradient: linear-gradient(90deg, var(--neon-cyan), #fff, var(--neon-pink));
+    --title-shadow: none;
   }
 
   * {
@@ -34,7 +41,7 @@
     min-height: 100dvh;
     background-color: var(--bg-dark);
     color: var(--text-main);
-    font-family: 'Rajdhani', sans-serif;
+    font-family: var(--font-body);
     overflow-x: hidden;
   }
 
@@ -53,12 +60,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 14px;
-    background: rgba(7, 10, 22, 0.96);
-    border-bottom: 1px solid var(--border-glow);
-    box-shadow: 0 4px 20px rgba(0, 243, 255, 0.15);
+    background: var(--panel-bg);
+    background-image: var(--card-texture);
+    border-bottom: 2px solid var(--border-glow);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     z-index: 10;
     gap: 8px;
     flex-wrap: wrap;
+    transition: all 0.25s ease;
   }
 
   .brand {
@@ -68,23 +77,24 @@
   }
 
   .brand h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(0.95rem, 3.6vw, 1.3rem);
+    font-family: var(--font-display);
+    font-size: clamp(0.88rem, 3.3vw, 1.25rem);
     font-weight: 900;
     letter-spacing: 1.5px;
-    background: linear-gradient(90deg, var(--neon-cyan), #fff, var(--neon-pink));
+    background: var(--title-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    filter: var(--title-shadow);
   }
 
   .rank-badge {
-    background: rgba(0, 243, 255, 0.12);
+    background: rgba(0, 0, 0, 0.38);
     border: 1px solid var(--neon-cyan);
     color: var(--neon-cyan);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.66rem;
+    padding: 3px 8px;
+    border-radius: calc(var(--ui-radius) * 0.4);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 1px;
   }
@@ -95,8 +105,8 @@
     gap: 12px;
     background: rgba(0, 0, 0, 0.55);
     padding: 6px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 190, 11, 0.45);
+    border-radius: var(--ui-radius);
+    border: 1px solid var(--border-glow);
   }
 
   .power-readout {
@@ -104,7 +114,8 @@
   }
 
   .power-label {
-    font-size: 0.64rem;
+    font-family: var(--font-display);
+    font-size: 0.58rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.2px;
@@ -112,8 +123,8 @@
   }
 
   .power-value {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(0.92rem, 3vw, 1.2rem);
+    font-family: var(--font-display);
+    font-size: clamp(0.85rem, 2.8vw, 1.12rem);
     font-weight: 900;
     color: #fff;
   }
@@ -122,9 +133,9 @@
     width: clamp(115px, 30vw, 210px);
     height: 14px;
     background: #0f172a;
-    border-radius: 7px;
+    border-radius: calc(var(--ui-radius) * 0.5);
     overflow: hidden;
-    border: 1px solid rgba(255, 190, 11, 0.55);
+    border: 1px solid var(--border-glow);
     position: relative;
   }
 
@@ -141,8 +152,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.62rem;
+    font-family: var(--font-display);
+    font-size: 0.58rem;
     font-weight: 700;
     color: #fff;
     text-shadow: 0 1px 3px #000;
@@ -162,23 +173,25 @@
   /* SIDE PANELS */
   .panel {
     background: var(--panel-bg);
-    border: 1px solid var(--border-glow);
-    border-radius: 12px;
+    background-image: var(--card-texture);
+    border: 1.5px solid var(--border-glow);
+    border-radius: var(--ui-radius);
     padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
     backdrop-filter: blur(10px);
     overflow-y: auto;
+    transition: background-color 0.25s ease, border-color 0.25s ease, border-radius 0.25s ease;
   }
 
   .panel-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.78rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--neon-cyan);
     letter-spacing: 1.3px;
-    border-bottom: 1px solid rgba(0, 243, 255, 0.25);
+    border-bottom: 1px solid var(--border-glow);
     padding-bottom: 6px;
     display: flex;
     justify-content: space-between;
@@ -186,16 +199,16 @@
   }
 
   .strength-summary-card {
-    background: linear-gradient(135deg, rgba(255, 190, 11, 0.12), rgba(255, 0, 127, 0.08));
-    border: 1px solid rgba(255, 190, 11, 0.45);
-    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(255, 190, 11, 0.14), rgba(255, 0, 127, 0.08));
+    border: 1px solid var(--border-glow);
+    border-radius: calc(var(--ui-radius) * 0.75);
     padding: 8px 10px;
   }
 
   .stamina-card {
-    background: rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(0, 255, 136, 0.35);
-    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(0, 255, 136, 0.4);
+    border-radius: calc(var(--ui-radius) * 0.75);
     padding: 8px 10px;
     transition: border-color 0.3s, box-shadow 0.3s;
   }
@@ -216,23 +229,24 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 5px;
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 0.72rem;
   }
 
   .bar-track {
     width: 100%;
     height: 10px;
     background: #090d1a;
-    border-radius: 5px;
+    border-radius: calc(var(--ui-radius) * 0.4);
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .bar-fill {
     height: 100%;
     transition: width 0.25s ease-out;
-    border-radius: 5px;
+    border-radius: calc(var(--ui-radius) * 0.4);
   }
 
   .muscle-grid {
@@ -242,26 +256,29 @@
   }
 
   .stat-item {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.26);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: calc(var(--ui-radius) * 0.7);
     padding: 7px 10px;
     transition: transform 0.2s, border-color 0.2s;
   }
 
   .stat-item.active-stat {
     border-color: var(--neon-cyan);
-    background: rgba(0, 243, 255, 0.08);
+    background: rgba(255, 255, 255, 0.08);
   }
 
   .stat-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 0.8rem;
+    align-items: center;
+    font-size: 0.78rem;
     margin-bottom: 4px;
   }
 
   .stat-name {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.4px;
     display: flex;
@@ -270,15 +287,15 @@
   }
 
   .stat-lvl {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.7rem;
+    font-family: var(--font-display);
+    font-size: 0.64rem;
     color: var(--neon-cyan);
   }
 
   .mini-track {
     height: 7px;
     background: #0a0f1f;
-    border-radius: 4px;
+    border-radius: calc(var(--ui-radius) * 0.35);
     overflow: hidden;
   }
 
@@ -291,13 +308,14 @@
   /* CENTER ARENA */
   .arena-container {
     position: relative;
-    border-radius: 14px;
+    border-radius: var(--ui-radius);
     border: 2px solid var(--border-glow);
     overflow: hidden;
     background: #050811;
     width: 100%;
     height: 100%;
-    box-shadow: 0 0 35px rgba(0, 243, 255, 0.15);
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, border-radius 0.25s ease;
   }
 
   canvas#arenaCanvas {
@@ -323,11 +341,11 @@
 
   .station-banner {
     background: rgba(7, 11, 25, 0.88);
-    border: 1px solid var(--neon-cyan);
+    border: 1.5px solid var(--neon-cyan);
     padding: 4px 10px;
-    border-radius: 6px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.68rem;
+    border-radius: calc(var(--ui-radius) * 0.5);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
     color: #fff;
   }
 
@@ -342,9 +360,9 @@
     gap: 5px;
     background: rgba(7, 11, 25, 0.94);
     padding: 8px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--neon-cyan);
-    box-shadow: 0 0 25px rgba(0, 243, 255, 0.35);
+    border-radius: var(--ui-radius);
+    border: 1.5px solid var(--neon-cyan);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
     width: max-content;
     max-width: 94%;
     z-index: 4;
@@ -358,17 +376,17 @@
   }
 
   .rep-btn {
-    background: linear-gradient(135deg, var(--neon-cyan), #0077ff);
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
     color: #030712;
-    border: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
     padding: 9px 18px;
-    border-radius: 30px;
-    font-family: 'Orbitron', sans-serif;
+    border-radius: var(--btn-radius);
+    font-family: var(--font-display);
     font-weight: 900;
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     cursor: pointer;
     letter-spacing: 0.6px;
-    box-shadow: 0 0 18px rgba(0, 243, 255, 0.6);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
     transition: transform 0.08s, filter 0.15s;
     white-space: nowrap;
   }
@@ -410,11 +428,11 @@
   .auto-btn {
     background: rgba(255, 255, 255, 0.08);
     color: var(--text-main);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
     padding: 8px 12px;
-    border-radius: 30px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.68rem;
+    border-radius: var(--btn-radius);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
@@ -436,9 +454,9 @@
   }
 
   .station-btn {
-    background: rgba(15, 23, 42, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: calc(var(--ui-radius) * 0.75);
     padding: 8px 10px;
     color: var(--text-main);
     text-align: left;
@@ -450,17 +468,17 @@
   }
 
   .station-btn:hover {
-    border-color: rgba(0, 243, 255, 0.5);
+    border-color: var(--neon-cyan);
   }
 
   .station-btn.selected {
-    background: linear-gradient(90deg, rgba(0, 243, 255, 0.18), rgba(15, 23, 42, 0.9));
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.55));
     border-color: var(--neon-cyan);
-    box-shadow: 0 0 15px rgba(0, 243, 255, 0.25);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
   }
 
   .station-btn.treadmill-card.selected {
-    background: linear-gradient(90deg, rgba(0, 255, 136, 0.2), rgba(15, 23, 42, 0.9));
+    background: linear-gradient(90deg, rgba(0, 255, 136, 0.22), rgba(0, 0, 0, 0.55));
     border-color: var(--neon-green);
     box-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
   }
@@ -469,8 +487,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.72rem;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
     font-weight: 700;
     gap: 4px;
   }
@@ -478,27 +496,29 @@
   .st-tag {
     font-size: 0.62rem;
     padding: 2px 6px;
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.5);
-    font-family: 'Rajdhani', sans-serif;
+    border-radius: calc(var(--ui-radius) * 0.35);
+    background: rgba(0, 0, 0, 0.55);
+    font-family: var(--font-body);
     font-weight: 700;
     text-transform: uppercase;
   }
 
   .st-desc {
-    font-size: 0.74rem;
-    color: #94a3b8;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: #cbd5e1;
     line-height: 1.2;
   }
 
   .hint-box {
     margin-top: auto;
-    background: rgba(0, 243, 255, 0.06);
-    border: 1px dashed rgba(0, 243, 255, 0.3);
-    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px dashed var(--neon-cyan);
+    border-radius: calc(var(--ui-radius) * 0.7);
     padding: 8px;
-    font-size: 0.74rem;
-    color: #cbd5e1;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: #e2e8f0;
     line-height: 1.25;
   }
 
@@ -508,31 +528,32 @@
     display: flex;
     justify-content: center;
     padding: 6px 12px 12px;
-    background: rgba(7, 10, 22, 0.94);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--panel-bg);
+    background-image: var(--card-texture);
+    border-top: 1.5px solid var(--border-glow);
     z-index: 12;
   }
 
   .theme-bar {
     width: 100%;
-    max-width: 960px;
+    max-width: 980px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     gap: 7px;
-    background: rgba(13, 19, 38, 0.95);
-    border: 1px solid var(--border-glow);
-    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1.5px solid var(--border-glow);
+    border-radius: var(--ui-radius);
     padding: 8px 12px;
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.55);
   }
 
   .theme-label {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.68rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: var(--neon-cyan);
     letter-spacing: 1px;
     margin-right: 4px;
   }
@@ -540,11 +561,11 @@
   .theme-btn {
     background: rgba(15, 23, 42, 0.85);
     color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
     padding: 6px 12px;
-    border-radius: 9px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.68rem;
+    border-radius: calc(var(--ui-radius) * 0.7);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -560,7 +581,24 @@
     background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
     color: #040711;
     border-color: #ffffff;
-    box-shadow: 0 0 14px rgba(0, 243, 255, 0.45);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+  }
+
+  /* MINECRAFT PIXEL UI OVERRIDES */
+  body.theme-minecraft .panel,
+  body.theme-minecraft .arena-container,
+  body.theme-minecraft .station-btn,
+  body.theme-minecraft .theme-btn,
+  body.theme-minecraft .rep-btn,
+  body.theme-minecraft .auto-btn,
+  body.theme-minecraft .station-banner,
+  body.theme-minecraft .arena-controls-bottom,
+  body.theme-minecraft .total-strength-box {
+    box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.55), inset 3px 3px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  body.theme-minecraft * {
+    letter-spacing: 0.3px;
   }
 
   /* =========================================================
@@ -620,7 +658,7 @@
     }
 
     .st-top {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
     }
 
     .st-desc,
@@ -651,7 +689,7 @@
 
     .theme-btn {
       padding: 6px 9px;
-      font-size: 0.64rem;
+      font-size: 0.58rem;
     }
   }
 </style>
@@ -693,7 +731,7 @@
     <div class="strength-summary-card">
       <div class="stat-header">
         <span style="color: var(--neon-amber);">🏆 TOTAL STRENGTH</span>
-        <span id="sideStrengthText" style="font-family: 'Orbitron'; font-size: 0.78rem; color: #fff;">100 STR</span>
+        <span id="sideStrengthText" style="font-size: 0.72rem; color: #fff;">100 STR</span>
       </div>
       <div class="bar-track" style="border-color: rgba(255, 190, 11, 0.4);">
         <div class="bar-fill" id="sideStrengthBar" style="width: 3%; background: linear-gradient(90deg, #ffbe0b, #ff007f);"></div>
@@ -703,7 +741,7 @@
     <div class="stamina-card" id="staminaCard">
       <div class="stat-header">
         <span style="color: var(--neon-green);">⚡ STAMINA</span>
-        <span id="staminaText" style="font-family: 'Orbitron'; font-size: 0.8rem;">100 / 100</span>
+        <span id="staminaText" style="font-size: 0.74rem;">100 / 100</span>
       </div>
       <div class="bar-track">
         <div class="bar-fill" id="staminaBar" style="width: 100%; background: linear-gradient(90deg, #00b4d8, var(--neon-green));"></div>
@@ -829,7 +867,7 @@
       <button class="station-btn" data-station="legs" onclick="selectStation('legs')">
         <div class="st-top">
           <span style="color: #c084fc;">🦿 SQUAT RACK</span>
-          <span class="st-tag" style="color: #c084fc);">+LEGS</span>
+          <span class="st-tag" style="color: #c084fc;">+LEGS</span>
         </div>
         <div class="st-desc">Builds massive quads & calves.</div>
       </button>
@@ -870,102 +908,162 @@
   // --- COOLDOWN CONSTANTS ---
   const REP_COOLDOWN_MS = 1000; // Strictly 1 rep per second
 
-  // --- WORLD THEMES ---
+  // --- WORLD THEMES (FULL TYPOGRAPHY, UI TEXTURES & ARENA ART) ---
   const worldThemes = {
     cyber: {
       gameTitle: 'CYBER-GYM // 2099',
       docTitle: 'CYBER-GYM 2099 // Full-Body Training Simulator',
       signText: 'NEURAL-STRENGTH ARENA',
+      displayFont: "'Orbitron', sans-serif",
+      bodyFont: "'Rajdhani', sans-serif",
+      canvasFont: 'Orbitron, sans-serif',
+      uiRadius: '12px',
+      btnRadius: '30px',
       accent: '#00f3ff',
-      border: 'rgba(0, 243, 255, 0.35)',
+      secondary: '#9d4edd',
+      border: 'rgba(0, 243, 255, 0.55)',
+      bodyColor: '#070913',
+      panelBg: 'rgba(13, 19, 38, 0.94)',
+      cardTexture: 'repeating-linear-gradient(0deg, rgba(0, 243, 255, 0.04) 0px, rgba(0, 243, 255, 0.04) 1px, transparent 1px, transparent 6px)',
+      titleGradient: 'linear-gradient(90deg, #00f3ff, #ffffff, #ff007f)',
       skyTop: '#050814',
       skyMid: '#0b132b',
       skyBot: '#060913',
       floorTop: '#0f1c3f',
       floorBot: '#04060e',
-      pillarFill: 'rgba(13, 22, 46, 0.9)',
-      gridColor: 'rgba(0, 243, 255, 0.08)',
-      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.12) 0%, transparent 60%), radial-gradient(circle at 85% 90%, rgba(255, 0, 127, 0.1) 0%, transparent 50%)',
+      pillarFill: 'rgba(13, 22, 46, 0.92)',
+      gridColor: 'rgba(0, 243, 255, 0.14)',
+      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.22) 0%, transparent 65%), radial-gradient(circle at 85% 90%, rgba(255, 0, 127, 0.16) 0%, transparent 55%)',
       pixelMode: false
     },
     jungle: {
       gameTitle: 'JUNGLE-GYM // WILDERNESS',
       docTitle: 'JUNGLE-GYM // Wilderness Training Simulator',
       signText: 'EMERALD CANOPY SANCTUARY',
-      accent: '#22c55e',
-      border: 'rgba(34, 197, 94, 0.45)',
-      skyTop: '#041f14',
-      skyMid: '#0a3d24',
-      skyBot: '#051910',
-      floorTop: '#14532d',
+      displayFont: "'Cinzel', serif",
+      bodyFont: "'Philosopher', sans-serif",
+      canvasFont: 'Cinzel, serif',
+      uiRadius: '16px',
+      btnRadius: '18px',
+      accent: '#4ade80',
+      secondary: '#15803d',
+      border: 'rgba(74, 222, 128, 0.65)',
+      bodyColor: '#051a10',
+      panelBg: 'rgba(9, 38, 22, 0.94)',
+      cardTexture: 'repeating-linear-gradient(45deg, rgba(74, 222, 128, 0.05) 0px, rgba(74, 222, 128, 0.05) 3px, transparent 3px, transparent 12px)',
+      titleGradient: 'linear-gradient(90deg, #86efac, #fde047, #22c55e)',
+      skyTop: '#032214',
+      skyMid: '#0d4f2e',
+      skyBot: '#062415',
+      floorTop: '#166534',
       floorBot: '#052e16',
-      pillarFill: 'rgba(20, 83, 45, 0.9)',
-      gridColor: 'rgba(74, 222, 128, 0.08)',
-      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.16) 0%, transparent 60%), radial-gradient(circle at 85% 90%, rgba(163, 230, 53, 0.1) 0%, transparent 50%)',
+      pillarFill: '#3f2e1d',
+      gridColor: 'rgba(74, 222, 128, 0.14)',
+      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.28) 0%, transparent 65%), radial-gradient(circle at 85% 90%, rgba(163, 230, 53, 0.16) 0%, transparent 55%)',
       pixelMode: false
     },
     prehistoric: {
       gameTitle: 'PRIMAL-GYM // PREHISTORIC',
       docTitle: 'PRIMAL-GYM // Prehistoric Training Simulator',
       signText: 'VOLCANIC CRAG COLOSSEUM',
-      accent: '#fb7185',
-      border: 'rgba(251, 113, 133, 0.45)',
-      skyTop: '#1c0906',
-      skyMid: '#451208',
-      skyBot: '#140604',
-      floorTop: '#4c1d12',
-      floorBot: '#1c0905',
-      pillarFill: 'rgba(69, 26, 15, 0.92)',
-      gridColor: 'rgba(251, 146, 60, 0.08)',
-      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.16) 0%, transparent 60%), radial-gradient(circle at 85% 90%, rgba(225, 29, 72, 0.12) 0%, transparent 50%)',
+      displayFont: "'Uncial Antiqua', cursive",
+      bodyFont: "'Cinzel', serif",
+      canvasFont: "'Uncial Antiqua', cursive",
+      uiRadius: '6px',
+      btnRadius: '8px',
+      accent: '#fb923c',
+      secondary: '#dc2626',
+      border: 'rgba(251, 146, 60, 0.68)',
+      bodyColor: '#1a0705',
+      panelBg: 'rgba(46, 13, 9, 0.95)',
+      cardTexture: 'repeating-linear-gradient(-45deg, rgba(251, 146, 60, 0.06) 0px, rgba(251, 146, 60, 0.06) 2px, rgba(0, 0, 0, 0.16) 2px, rgba(0, 0, 0, 0.16) 10px)',
+      titleGradient: 'linear-gradient(90deg, #fdba74, #fef08a, #f43f5e)',
+      skyTop: '#240905',
+      skyMid: '#5c170a',
+      skyBot: '#1c0603',
+      floorTop: '#7c2d12',
+      floorBot: '#290d06',
+      pillarFill: '#44403c',
+      gridColor: 'rgba(251, 146, 60, 0.14)',
+      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.28) 0%, transparent 65%), radial-gradient(circle at 85% 90%, rgba(225, 29, 72, 0.2) 0%, transparent 55%)',
       pixelMode: false
     },
     natural: {
       gameTitle: 'TERRA-GYM // NATURAL',
       docTitle: 'TERRA-GYM // Natural Training Simulator',
       signText: 'SUNLIT MEADOW GROVE',
-      accent: '#4ade80',
-      border: 'rgba(74, 222, 128, 0.4)',
-      skyTop: '#0c2438',
-      skyMid: '#184e68',
-      skyBot: '#102a36',
-      floorTop: '#2d6a4f',
-      floorBot: '#1b4332',
-      pillarFill: 'rgba(56, 78, 68, 0.9)',
-      gridColor: 'rgba(187, 247, 208, 0.07)',
-      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(74, 222, 128, 0.14) 0%, transparent 60%), radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.1) 0%, transparent 50%)',
+      displayFont: "'Philosopher', sans-serif",
+      bodyFont: "'Rajdhani', sans-serif",
+      canvasFont: 'Philosopher, sans-serif',
+      uiRadius: '18px',
+      btnRadius: '26px',
+      accent: '#86efac',
+      secondary: '#0284c7',
+      border: 'rgba(134, 239, 172, 0.6)',
+      bodyColor: '#0b2229',
+      panelBg: 'rgba(15, 48, 56, 0.94)',
+      cardTexture: 'radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px)',
+      titleGradient: 'linear-gradient(90deg, #bbf7d0, #fef9c3, #7dd3fc)',
+      skyTop: '#0e334a',
+      skyMid: '#1d6f8a',
+      skyBot: '#134254',
+      floorTop: '#2e7d5b',
+      floorBot: '#194d36',
+      pillarFill: '#57534e',
+      gridColor: 'rgba(187, 247, 208, 0.12)',
+      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(74, 222, 128, 0.24) 0%, transparent 65%), radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.18) 0%, transparent 55%)',
       pixelMode: false
     },
     heaven: {
       gameTitle: 'CELESTIAL-GYM // HEAVEN',
       docTitle: 'CELESTIAL-GYM // Heaven Training Simulator',
       signText: 'GOLDEN CLOUD CITADEL',
+      displayFont: "'Cinzel Decorative', serif",
+      bodyFont: "'Philosopher', sans-serif",
+      canvasFont: "'Cinzel Decorative', serif",
+      uiRadius: '14px',
+      btnRadius: '24px',
       accent: '#fde047',
-      border: 'rgba(253, 224, 71, 0.5)',
-      skyTop: '#1e2952',
-      skyMid: '#3b5998',
-      skyBot: '#273866',
-      floorTop: '#94a3b8',
-      floorBot: '#475569',
-      pillarFill: 'rgba(226, 232, 240, 0.22)',
-      gridColor: 'rgba(254, 240, 138, 0.1)',
-      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.18) 0%, transparent 60%), radial-gradient(circle at 85% 90%, rgba(186, 230, 253, 0.14) 0%, transparent 50%)',
+      secondary: '#60a5fa',
+      border: 'rgba(253, 224, 71, 0.72)',
+      bodyColor: '#162247',
+      panelBg: 'rgba(28, 43, 86, 0.94)',
+      cardTexture: 'linear-gradient(135deg, rgba(254, 240, 138, 0.08) 25%, transparent 25%, transparent 50%, rgba(254, 240, 138, 0.08) 50%, rgba(254, 240, 138, 0.08) 75%, transparent 75%, transparent)',
+      titleGradient: 'linear-gradient(90deg, #fef08a, #ffffff, #bae6fd)',
+      skyTop: '#253973',
+      skyMid: '#4f73c2',
+      skyBot: '#334d8c',
+      floorTop: '#e2e8f0',
+      floorBot: '#94a3b8',
+      pillarFill: 'rgba(248, 250, 252, 0.42)',
+      gridColor: 'rgba(254, 240, 138, 0.18)',
+      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.3) 0%, transparent 65%), radial-gradient(circle at 85% 90%, rgba(186, 230, 253, 0.22) 0%, transparent 55%)',
       pixelMode: false
     },
     minecraft: {
       gameTitle: 'BLOCK-GYM // PIXEL CRAFT',
       docTitle: 'BLOCK-GYM // Minecraft Pixel Training Simulator',
       signText: 'OVERWORLD PIXEL ARENA',
+      displayFont: "'Press Start 2P', monospace",
+      bodyFont: "'VT323', monospace",
+      canvasFont: "'Press Start 2P', monospace",
+      uiRadius: '0px',
+      btnRadius: '0px',
       accent: '#55ff55',
-      border: 'rgba(85, 255, 85, 0.55)',
-      skyTop: '#1d4ed8',
+      secondary: '#3b82f6',
+      border: '#78716c',
+      bodyColor: '#141e14',
+      panelBg: '#292524',
+      cardTexture: 'repeating-conic-gradient(rgba(0, 0, 0, 0.18) 0% 25%, rgba(255, 255, 255, 0.05) 0% 50%) 0 0 / 16px 16px',
+      titleGradient: 'linear-gradient(90deg, #55ff55, #ffff55, #55ffff)',
+      skyTop: '#1e40af',
       skyMid: '#3b82f6',
-      skyBot: '#1e3a8a',
+      skyBot: '#1d4ed8',
       floorTop: '#4ade80',
       floorBot: '#57534e',
       pillarFill: '#78716c',
-      gridColor: 'rgba(0, 0, 0, 0.22)',
-      bodyBg: 'radial-gradient(circle at 50% 0%, rgba(85, 255, 85, 0.16) 0%, transparent 60%), radial-gradient(circle at 85% 90%, rgba(120, 113, 108, 0.16) 0%, transparent 50%)',
+      gridColor: 'rgba(0, 0, 0, 0.28)',
+      bodyBg: 'repeating-conic-gradient(#172317 0% 25%, #121b12 0% 50%) 0 0 / 24px 24px',
       pixelMode: true
     }
   };
@@ -999,11 +1097,24 @@
     state.theme = themeKey;
     const th = worldThemes[themeKey];
 
+    document.body.className = `theme-${themeKey}`;
     document.getElementById('gameTitleText').textContent = th.gameTitle;
     document.title = th.docTitle;
+    document.body.style.backgroundColor = th.bodyColor;
     document.body.style.backgroundImage = th.bodyBg;
-    document.documentElement.style.setProperty('--neon-cyan', th.accent);
-    document.documentElement.style.setProperty('--border-glow', th.border);
+
+    const root = document.documentElement.style;
+    root.setProperty('--bg-dark', th.bodyColor);
+    root.setProperty('--panel-bg', th.panelBg);
+    root.setProperty('--neon-cyan', th.accent);
+    root.setProperty('--neon-purple', th.secondary);
+    root.setProperty('--border-glow', th.border);
+    root.setProperty('--font-display', th.displayFont);
+    root.setProperty('--font-body', th.bodyFont);
+    root.setProperty('--ui-radius', th.uiRadius);
+    root.setProperty('--btn-radius', th.btnRadius);
+    root.setProperty('--card-texture', th.cardTexture);
+    root.setProperty('--title-gradient', th.titleGradient);
 
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.theme === themeKey);
@@ -1285,7 +1396,7 @@
     });
   }
 
-  // --- THEMED ARENA BACKGROUND & TEXTURE RENDERER ---
+  // --- THEMED ARENA BACKGROUND & RICH TEXTURE RENDERER ---
   function drawArenaBackground(w, h) {
     const th = worldThemes[state.theme] || worldThemes.cyber;
     const floorY = h * 0.72;
@@ -1297,92 +1408,158 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Theme-specific textures & details
     if (th.pixelMode) {
       // Minecraft voxel block grid & grass/dirt tiles
-      const tile = 32;
+      const tile = 28;
       for (let gx = 0; gx < w; gx += tile) {
         for (let gy = 0; gy < floorY; gy += tile) {
-          ctx.fillStyle = ((gx + gy) / tile) % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)';
+          ctx.fillStyle = ((gx + gy) / tile) % 2 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.12)';
           ctx.fillRect(gx, gy, tile, tile);
-          ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+          ctx.lineWidth = 1.5;
           ctx.strokeRect(gx, gy, tile, tile);
         }
       }
-      // Pixel clouds
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.fillRect(w * 0.14, h * 0.18, 64, 18);
-      ctx.fillRect(w * 0.14 + 12, h * 0.18 - 10, 40, 12);
-      ctx.fillRect(w * 0.72, h * 0.24, 56, 16);
+      // Pixel clouds & sun block
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(w - 76, 44, 34, 34);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fillRect(w * 0.14, h * 0.2, 68, 18);
+      ctx.fillRect(w * 0.14 + 14, h * 0.2 - 10, 40, 12);
+      ctx.fillRect(w * 0.68, h * 0.24, 58, 16);
+
+      // Voxel Oak Tree on left
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(w * 0.16, floorY - 56, 16, 56);
+      ctx.fillStyle = '#16a34a';
+      ctx.fillRect(w * 0.16 - 20, floorY - 96, 56, 42);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(w * 0.16 - 12, floorY - 110, 40, 18);
     } else if (state.theme === 'jungle') {
-      // Hanging vines & foliage silhouettes
-      ctx.strokeStyle = 'rgba(34, 197, 94, 0.35)';
-      ctx.lineWidth = 3;
-      [0.2, 0.32, 0.68, 0.8].forEach((rx, idx) => {
+      // Lush canopy bushes, bamboo stalks, hanging vines & glowing spores
+      ctx.fillStyle = 'rgba(20, 83, 45, 0.6)';
+      [0.14, 0.22, 0.78, 0.86].forEach((rx, i) => {
+        const bx = w * rx;
+        ctx.fillRect(bx - 5, 20, 10, floorY - 20);
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 1.5;
+        for (let by = 40; by < floorY; by += 26) {
+          ctx.beginPath();
+          ctx.moveTo(bx - 5, by);
+          ctx.lineTo(bx + 5, by);
+          ctx.stroke();
+        }
+      });
+
+      ctx.fillStyle = 'rgba(21, 128, 61, 0.52)';
+      for (let bx = 0; bx <= w; bx += 70) {
+        ctx.beginPath();
+        ctx.arc(bx, 10, 44, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 3.5;
+      [0.18, 0.28, 0.72, 0.82].forEach((rx, idx) => {
         const vx = w * rx;
-        const vineLen = 45 + (idx % 2) * 28;
+        const vineLen = 58 + (idx % 2) * 34;
         ctx.beginPath();
         ctx.moveTo(vx, 0);
-        ctx.quadraticCurveTo(vx + 10, vineLen * 0.5, vx - 4, vineLen);
+        ctx.quadraticCurveTo(vx + 12, vineLen * 0.5, vx - 4, vineLen);
         ctx.stroke();
-        ctx.fillStyle = '#16a34a';
+        ctx.fillStyle = '#4ade80';
         ctx.beginPath();
-        ctx.ellipse(vx - 4, vineLen, 9, 5, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(vx - 4, vineLen, 10, 5.5, -0.4, 0, Math.PI * 2);
         ctx.fill();
       });
     } else if (state.theme === 'prehistoric') {
-      // Distant volcanic peaks & glowing magma veins
-      ctx.fillStyle = 'rgba(38, 10, 6, 0.85)';
+      // Volcano mountain, glowing lava, volcanic rocks & ember glow
+      const lavaGlow = ctx.createRadialGradient(w * 0.72, floorY - 80, 6, w * 0.72, floorY - 80, 115);
+      lavaGlow.addColorStop(0, 'rgba(251, 146, 60, 0.75)');
+      lavaGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = lavaGlow;
+      ctx.fillRect(0, 0, w, floorY);
+
+      ctx.fillStyle = '#2b0d07';
       ctx.beginPath();
-      ctx.moveTo(w * 0.15, floorY);
-      ctx.lineTo(w * 0.32, floorY - 95);
+      ctx.moveTo(w * 0.12, floorY);
+      ctx.lineTo(w * 0.3, floorY - 95);
       ctx.lineTo(w * 0.48, floorY);
       ctx.closePath();
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(w * 0.55, floorY);
-      ctx.lineTo(w * 0.75, floorY - 110);
-      ctx.lineTo(w * 0.92, floorY);
+      ctx.moveTo(w * 0.54, floorY);
+      ctx.lineTo(w * 0.72, floorY - 115);
+      ctx.lineTo(w * 0.9, floorY);
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(251, 146, 60, 0.35)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#fb923c';
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.moveTo(w * 0.75, floorY - 110);
-      ctx.lineTo(w * 0.73, floorY - 65);
-      ctx.lineTo(w * 0.78, floorY - 30);
+      ctx.moveTo(w * 0.72, floorY - 112);
+      ctx.lineTo(w * 0.7, floorY - 62);
+      ctx.lineTo(w * 0.75, floorY - 22);
       ctx.stroke();
     } else if (state.theme === 'natural') {
-      // Soft rolling hills & sunbeams
-      const sunGrad = ctx.createRadialGradient(w * 0.8, h * 0.16, 6, w * 0.8, h * 0.16, 95);
-      sunGrad.addColorStop(0, 'rgba(254, 249, 195, 0.45)');
+      // Bright sun, rays, pine trees & green rolling hills
+      const sunGrad = ctx.createRadialGradient(w * 0.82, h * 0.18, 8, w * 0.82, h * 0.18, 125);
+      sunGrad.addColorStop(0, 'rgba(254, 249, 195, 0.8)');
       sunGrad.addColorStop(1, 'rgba(254, 249, 195, 0)');
       ctx.fillStyle = sunGrad;
       ctx.fillRect(0, 0, w, floorY);
 
-      ctx.fillStyle = 'rgba(22, 101, 52, 0.45)';
+      ctx.fillStyle = '#fde047';
       ctx.beginPath();
-      ctx.arc(w * 0.25, floorY + 30, 110, Math.PI, 0);
+      ctx.arc(w * 0.82, h * 0.18, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.45)';
+      ctx.beginPath();
+      ctx.arc(w * 0.24, floorY + 34, 120, Math.PI, 0);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(w * 0.75, floorY + 35, 130, Math.PI, 0);
+      ctx.arc(w * 0.74, floorY + 38, 135, Math.PI, 0);
       ctx.fill();
+
+      // Pine trees
+      [0.18, 0.84].forEach(rx => {
+        const tx = w * rx;
+        ctx.fillStyle = '#14532d';
+        ctx.beginPath();
+        ctx.moveTo(tx, floorY - 72);
+        ctx.lineTo(tx - 20, floorY - 24);
+        ctx.lineTo(tx + 20, floorY - 24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(tx, floorY - 52);
+        ctx.lineTo(tx - 24, floorY);
+        ctx.lineTo(tx + 24, floorY);
+        ctx.closePath();
+        ctx.fill();
+      });
     } else if (state.theme === 'heaven') {
-      // Celestial halo & soft clouds
-      const haloGrad = ctx.createRadialGradient(w * 0.5, h * 0.25, 10, w * 0.5, h * 0.25, 150);
-      haloGrad.addColorStop(0, 'rgba(254, 240, 138, 0.35)');
+      // Golden sunbeams, halo & fluffy clouds
+      const haloGrad = ctx.createRadialGradient(w * 0.5, h * 0.26, 12, w * 0.5, h * 0.26, 185);
+      haloGrad.addColorStop(0, 'rgba(254, 240, 138, 0.65)');
       haloGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
       ctx.fillStyle = haloGrad;
       ctx.fillRect(0, 0, w, floorY);
 
-      ctx.fillStyle = 'rgba(248, 250, 252, 0.22)';
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(w * 0.22, floorY - 12, 34, 0, Math.PI * 2);
-      ctx.arc(w * 0.28, floorY - 18, 40, 0, Math.PI * 2);
-      ctx.arc(w * 0.78, floorY - 14, 36, 0, Math.PI * 2);
+      ctx.arc(w * 0.5, h * 0.26, 48, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.beginPath();
+      ctx.arc(w * 0.2, floorY - 12, 34, 0, Math.PI * 2);
+      ctx.arc(w * 0.27, floorY - 18, 42, 0, Math.PI * 2);
+      ctx.arc(w * 0.33, floorY - 10, 30, 0, Math.PI * 2);
+      ctx.arc(w * 0.76, floorY - 14, 38, 0, Math.PI * 2);
+      ctx.arc(w * 0.82, floorY - 10, 30, 0, Math.PI * 2);
       ctx.fill();
     } else {
       ctx.strokeStyle = th.gridColor;
@@ -1402,7 +1579,7 @@
       }
     }
 
-    // Side Pillars
+    // Side Pillars with theme textures
     const pillarPositions = [w * 0.08, w * 0.92];
     pillarPositions.forEach(px => {
       ctx.fillStyle = th.pillarFill;
@@ -1414,6 +1591,32 @@
       if (th.pixelMode) {
         ctx.fillStyle = '#4ade80';
         ctx.fillRect(px - 12, 34, 24, 10);
+        ctx.fillStyle = '#57534e';
+        for (let py = 54; py < floorY - 10; py += 22) {
+          ctx.fillRect(px - 8, py, 6, 6);
+          ctx.fillRect(px + 2, py + 10, 6, 6);
+        }
+      } else if (state.theme === 'jungle') {
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let py = 38; py < floorY; py += 18) {
+          ctx.lineTo(px + Math.sin(py * 0.1) * 10, py);
+        }
+        ctx.stroke();
+      } else if (state.theme === 'heaven') {
+        // Fluted marble grooves & gold capital
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(px - 15, 34, 30, 8);
+        ctx.fillRect(px - 15, floorY - 8, 30, 8);
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px - 4, 44);
+        ctx.lineTo(px - 4, floorY - 10);
+        ctx.moveTo(px + 4, 44);
+        ctx.lineTo(px + 4, floorY - 10);
+        ctx.stroke();
       } else {
         ctx.fillStyle = th.accent;
         ctx.shadowColor = th.accent;
@@ -1423,12 +1626,12 @@
       }
     });
 
-    // Arena Sign Banner
-    const signW = Math.min(230, w * 0.62);
+    // Arena Sign Banner (using theme's own typography)
+    const signW = Math.min(255, w * 0.68);
     const signH = 30;
     const signX = w * 0.5 - signW / 2;
     const signY = h * 0.13;
-    ctx.fillStyle = th.pixelMode ? '#292524' : 'rgba(0, 0, 0, 0.35)';
+    ctx.fillStyle = th.pixelMode ? '#292524' : 'rgba(0, 0, 0, 0.48)';
     ctx.strokeStyle = th.accent;
     ctx.lineWidth = th.pixelMode ? 2.5 : 1.5;
     ctx.beginPath();
@@ -1437,7 +1640,8 @@
     ctx.stroke();
 
     ctx.fillStyle = th.accent;
-    ctx.font = `700 ${w < 420 ? 9 : 11}px Orbitron, sans-serif`;
+    const signFontSize = th.pixelMode ? (w < 420 ? 7 : 8) : (w < 420 ? 9 : 11);
+    ctx.font = `700 ${signFontSize}px ${th.canvasFont}`;
     ctx.textAlign = 'center';
     ctx.fillText(th.signText, w * 0.5, signY + 19);
 
@@ -1449,17 +1653,64 @@
     ctx.fillRect(0, floorY, w, h - floorY);
 
     if (th.pixelMode) {
-      // Minecraft grass top + stone/dirt blocks
       ctx.fillStyle = '#22c55e';
       ctx.fillRect(0, floorY, w, 12);
       const bSize = 24;
       for (let bx = 0; bx < w; bx += bSize) {
         for (let by = floorY + 12; by < h; by += bSize) {
-          ctx.fillStyle = ((bx + by) / bSize) % 2 === 0 ? '#78716c' : '#57534e';
+          const isOre = ((bx * 3 + by * 7) % 11 === 0);
+          ctx.fillStyle = isOre ? '#38bdf8' : (((bx + by) / bSize) % 2 === 0 ? '#78716c' : '#57534e');
           ctx.fillRect(bx, by, bSize, bSize);
           ctx.strokeStyle = 'rgba(0,0,0,0.35)';
           ctx.strokeRect(bx, by, bSize, bSize);
         }
+      }
+    } else if (state.theme === 'jungle' || state.theme === 'natural') {
+      // Grass blades along floor edge
+      ctx.strokeStyle = th.accent;
+      ctx.lineWidth = 2;
+      for (let gx = 4; gx < w; gx += 12) {
+        ctx.beginPath();
+        ctx.moveTo(gx, floorY);
+        ctx.lineTo(gx - 3, floorY - 7);
+        ctx.moveTo(gx + 4, floorY);
+        ctx.lineTo(gx + 7, floorY - 6);
+        ctx.stroke();
+      }
+    } else if (state.theme === 'prehistoric') {
+      // Cracked volcanic stone floor
+      ctx.strokeStyle = '#fb923c';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, floorY);
+      ctx.lineTo(w, floorY);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.35)';
+      ctx.lineWidth = 1.5;
+      for (let cx = 20; cx < w; cx += 65) {
+        ctx.beginPath();
+        ctx.moveTo(cx, floorY);
+        ctx.lineTo(cx + 14, floorY + 18);
+        ctx.lineTo(cx - 6, floorY + 38);
+        ctx.stroke();
+      }
+    } else if (state.theme === 'heaven') {
+      // Marble tile pattern & gold trim
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, floorY);
+      ctx.lineTo(w, floorY);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 1.5;
+      for (let mx = 0; mx < w; mx += 48) {
+        ctx.beginPath();
+        ctx.moveTo(mx, floorY);
+        ctx.lineTo(mx - 20, h);
+        ctx.stroke();
       }
     } else {
       ctx.strokeStyle = th.accent;
@@ -1487,7 +1738,6 @@
   function drawAthleteAndStation(w, h) {
     const cx = w * 0.5;
     const floorY = h * 0.72;
-    // Always zoomed out for wide framing on mobile and desktop
     const zoomOutScale = Math.min(0.85, Math.max(0.58, Math.min(h / 450, w / 460)));
 
     const anim = Math.sin(state.repPhase * Math.PI);
@@ -1500,7 +1750,7 @@
 
     const skinColor = '#f1c27d';
     const skinShade = '#d99b52';
-    const suitDark  = '#1e293b';
+    const suitDark  = worldThemes[state.theme]?.pixelMode ? '#0284c7' : '#1e293b';
     const neonTrim  = stationConfig[state.station].color;
 
     ctx.save();
@@ -1627,7 +1877,7 @@
       ctx.stroke();
 
       ctx.fillStyle = '#ffbe0b';
-      ctx.font = '700 10px Orbitron, sans-serif';
+      ctx.font = `700 9px ${worldThemes[state.theme]?.canvasFont || 'Orbitron, sans-serif'}`;
       ctx.textAlign = 'center';
       ctx.fillText(`${20 + absLevel * 5}KG`, plateX, plateY + 4);
 
@@ -1892,13 +2142,22 @@
       ctx.fill();
     }
 
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = isPixel ? '#451a03' : '#0f172a';
     if (isPixel) {
       ctx.fillRect(x - 15, y - 15, 30, 10);
     } else {
       ctx.beginPath();
       ctx.arc(x, y - 3, 16.5, Math.PI, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Heaven Halo
+    if (state.theme === 'heaven') {
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(x, y - 24, 14, 4, 0, 0, Math.PI * 2);
+      ctx.stroke();
     }
 
     ctx.fillStyle = visorColor;
@@ -1925,6 +2184,7 @@
   }
 
   function drawDumbbell(x, y, level) {
+    const isPixel = worldThemes[state.theme]?.pixelMode;
     const plateH = 18 + Math.min(12, level * 1.3);
     ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 4;
@@ -1934,11 +2194,11 @@
     ctx.stroke();
 
     [-14, 14].forEach(dx => {
-      ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = '#00f3ff';
+      ctx.fillStyle = isPixel ? '#38bdf8' : '#0f172a';
+      ctx.strokeStyle = isPixel ? '#000000' : (worldThemes[state.theme]?.accent || '#00f3ff');
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(x + dx - 4, y - plateH / 2, 8, plateH, 3);
+      ctx.roundRect(x + dx - 4, y - plateH / 2, 8, plateH, isPixel ? 0 : 3);
       ctx.fill();
       ctx.stroke();
     });
@@ -1950,6 +2210,7 @@
     resizeCanvas();
     const w = canvas.width;
     const h = canvas.height;
+    const th = worldThemes[state.theme] || worldThemes.cyber;
 
     updateCooldownUI();
 
@@ -1972,7 +2233,7 @@
       }
       ctx.globalAlpha = p.life;
       ctx.fillStyle = p.color;
-      if (worldThemes[state.theme]?.pixelMode) {
+      if (th.pixelMode) {
         ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size * 1.3, p.size * 1.3);
       } else {
         ctx.beginPath();
@@ -1992,7 +2253,8 @@
       }
       ctx.globalAlpha = ft.life;
       ctx.fillStyle = ft.color;
-      ctx.font = `700 ${w < 420 ? 12 : 14}px Orbitron, sans-serif`;
+      const ftSize = th.pixelMode ? (w < 420 ? 9 : 10) : (w < 420 ? 12 : 14);
+      ctx.font = `700 ${ftSize}px ${th.canvasFont}`;
       ctx.textAlign = 'center';
       ctx.shadowColor = '#000';
       ctx.shadowBlur = 6;
