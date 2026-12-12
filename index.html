@@ -99,6 +99,31 @@
     letter-spacing: 1px;
   }
 
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mini-pill-btn {
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--neon-cyan);
+    border: 1px solid var(--border-glow);
+    padding: 5px 10px;
+    border-radius: calc(var(--ui-radius) * 0.6);
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mini-pill-btn:hover {
+    border-color: var(--neon-cyan);
+    filter: brightness(1.15);
+  }
+
   .total-strength-box {
     display: flex;
     align-items: center;
@@ -584,6 +609,95 @@
     box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
   }
 
+  /* MODALS FOR SIGN-UP SAVE & LEADERBOARD */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 17, 0.8);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 14px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--panel-bg);
+    background-image: var(--card-texture);
+    border: 2px solid var(--neon-cyan);
+    border-radius: var(--ui-radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 0 36px rgba(0, 0, 0, 0.7);
+  }
+
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--neon-cyan);
+  }
+
+  .modal-x {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .modal-field label {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    color: var(--neon-amber);
+  }
+
+  .modal-field input {
+    user-select: text;
+    -webkit-user-select: text;
+    padding: 8px 10px;
+    border-radius: calc(var(--ui-radius) * 0.5);
+    border: 1.5px solid var(--border-glow);
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .lb-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: calc(var(--ui-radius) * 0.5);
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.85rem;
+  }
+
+  .lb-item.me {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 243, 255, 0.14);
+  }
+
   /* MINECRAFT PIXEL UI OVERRIDES */
   body.theme-minecraft .panel,
   body.theme-minecraft .arena-container,
@@ -593,7 +707,9 @@
   body.theme-minecraft .auto-btn,
   body.theme-minecraft .station-banner,
   body.theme-minecraft .arena-controls-bottom,
-  body.theme-minecraft .total-strength-box {
+  body.theme-minecraft .total-strength-box,
+  body.theme-minecraft .mini-pill-btn,
+  body.theme-minecraft .modal-card {
     box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.55), inset 3px 3px 0 rgba(255, 255, 255, 0.22);
   }
 
@@ -702,11 +818,16 @@
     <span class="rank-badge" id="rankBadge">RANK: RECRUIT</span>
   </div>
 
+  <div class="header-actions">
+    <button class="mini-pill-btn" id="saveAccountBtn" onclick="openSaveModal()">💾 SIGN UP / SAVE</button>
+    <button class="mini-pill-btn" onclick="openLeaderboardModal()">🏅 LEADERBOARD</button>
+  </div>
+
   <!-- TOTAL STRENGTH BAR -->
   <div class="total-strength-box">
     <div class="power-readout">
-      <div class="power-label">🔥 TOTAL STRENGTH</div>
-      <div class="power-value" id="overallPowerText">100 / 3,000</div>
+      <div class="power-label">🔥 TOTAL STRENGTH (∞)</div>
+      <div class="power-value" id="overallPowerText">100 / ∞</div>
     </div>
     <div>
       <div class="master-bar-wrap">
@@ -900,6 +1021,39 @@
   </div>
 </div>
 
+<!-- SIGN UP / SAVE MODAL -->
+<div class="modal-backdrop" id="saveModal" onclick="if(event.target===this) closeSaveModal()">
+  <div class="modal-card">
+    <div class="modal-top">
+      <span>SIGN UP & SAVE STRENGTH</span>
+      <button class="modal-x" onclick="closeSaveModal()">✕</button>
+    </div>
+    <div class="modal-field">
+      <label for="saveNameInput">LIFTER NAME</label>
+      <input id="saveNameInput" type="text" maxlength="16" placeholder="Enter your name">
+    </div>
+    <div class="modal-field">
+      <label for="savePinInput">PIN / PASSCODE</label>
+      <input id="savePinInput" type="password" maxlength="16" placeholder="Enter PIN to load/save">
+    </div>
+    <div id="saveFeedback" style="font-size: 0.85rem; color: var(--neon-amber);"></div>
+    <div class="controls-row" style="justify-content: flex-end;">
+      <button class="mini-pill-btn" onclick="saveOrLoadAccount()">SAVE / LOAD</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD MODAL -->
+<div class="modal-backdrop" id="lbModal" onclick="if(event.target===this) closeLeaderboardModal()">
+  <div class="modal-card">
+    <div class="modal-top">
+      <span>🏅 TOP LIFTERS LEADERBOARD</span>
+      <button class="modal-x" onclick="closeLeaderboardModal()">✕</button>
+    </div>
+    <div id="lbModalList" style="display:flex; flex-direction:column; gap:6px;"></div>
+  </div>
+</div>
+
 <script>
   const canvas = document.getElementById('arenaCanvas');
   const container = document.getElementById('arenaContainer');
@@ -907,6 +1061,33 @@
 
   // --- COOLDOWN CONSTANTS ---
   const REP_COOLDOWN_MS = 1000; // Strictly 1 rep per second
+
+  // --- MILESTONES & RANK BONUS STRENGTH ---
+  const MILESTONES = [
+    { strength: 3000,     title: 'CHAD',              bonus: 500 },
+    { strength: 10000,    title: 'APEX TITAN',        bonus: 1500 },
+    { strength: 25000,    title: 'IRON WARLORD',      bonus: 3500 },
+    { strength: 50000,    title: 'COLOSSUS OVERLORD', bonus: 7500 },
+    { strength: 100000,   title: 'MYTHIC JUGGERNAUT', bonus: 15000 },
+    { strength: 250000,   title: 'CELESTIAL MONARCH', bonus: 35000 },
+    { strength: 500000,   title: 'ASTRAL DEMIGOD',    bonus: 75000 },
+    { strength: 1000000,  title: 'SOVEREIGN',         bonus: 150000 },
+    { strength: 2500000,  title: 'COSMIC TITAN',      bonus: 350000 },
+    { strength: 5000000,  title: 'OMNI-COLOSSUS',     bonus: 750000 },
+    { strength: 10000000, title: 'GOD OF STRENGTH',   bonus: 1500000 }
+  ];
+
+  const SAMPLE_PLAYERS = [
+    { name: 'PixelKing',    strength: 11200000 },
+    { name: 'SkySeraph',    strength: 2950000 },
+    { name: 'CyberBeast',   strength: 620000 },
+    { name: 'RexLifter',    strength: 120000 },
+    { name: 'JungleChad',   strength: 18500 },
+    { name: 'TerraLift',    strength: 4200 }
+  ];
+
+  const ACCOUNTS_KEY = 'gym_sim_accounts_v1';
+  const ACTIVE_USER_KEY = 'gym_sim_active_user_v1';
 
   // --- WORLD THEMES (FULL TYPOGRAPHY, UI TEXTURES & ARENA ART) ---
   const worldThemes = {
@@ -1070,16 +1251,18 @@
 
   // --- GAME STATE ---
   const state = {
+    username: null,
     theme: 'cyber',
     station: 'arms', // treadmill, arms, abs, chest, legs, back
     stamina: 100,
     maxStamina: 100,
     totalReps: 0,
+    bonusStrength: 0,
+    claimedMilestones: [],
     autoTrain: false,
     lastRepTime: 0,
     repPhase: 0,
     isPerforming: false,
-    maxStrengthGoal: 3000,
     stats: {
       arms:  { xp: 0, level: 1, maxXp: 100 },
       chest: { xp: 0, level: 1, maxXp: 100 },
@@ -1092,7 +1275,182 @@
     time: 0
   };
 
-  function selectTheme(themeKey) {
+  function formatShort(n) {
+    if (n >= 1000000) return `${(n / 1000000).toFixed(2).replace(/\.00$/, '')}M`;
+    if (n >= 10000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+    return Math.round(n).toLocaleString();
+  }
+
+  function getBaseStrength() {
+    let totalLevels = 0;
+    let totalXpBonus = 0;
+    for (const data of Object.values(state.stats)) {
+      totalLevels += data.level;
+      totalXpBonus += (data.xp / data.maxXp);
+    }
+    return Math.max(100, Math.round(Math.pow(totalLevels, 1.45) * 140 + totalXpBonus * 140 + state.totalReps * 15 - 260));
+  }
+
+  function getTotalStrength() {
+    return getBaseStrength() + state.bonusStrength;
+  }
+
+  function getRankInfo(strength) {
+    let rank = 'RECRUIT';
+    let next = MILESTONES[0];
+    let prev = 0;
+
+    for (let i = 0; i < MILESTONES.length; i++) {
+      if (strength >= MILESTONES[i].strength) {
+        rank = MILESTONES[i].title;
+        prev = MILESTONES[i].strength;
+        next = MILESTONES[i + 1] || null;
+      } else {
+        next = MILESTONES[i];
+        break;
+      }
+    }
+
+    if (!next) {
+      const tier = Math.floor((strength - 10000000) / 5000000) + 1;
+      rank = `GOD OF STRENGTH ★${tier}`;
+      prev = 10000000 + (tier - 1) * 5000000;
+      next = { strength: 10000000 + tier * 5000000, title: `GOD OF STRENGTH ★${tier + 1}`, bonus: 1500000 };
+    }
+
+    return { rank, next, prev };
+  }
+
+  function checkMilestones() {
+    for (const m of MILESTONES) {
+      if (!state.claimedMilestones.includes(m.title) && getTotalStrength() >= m.strength) {
+        state.claimedMilestones.push(m.title);
+        state.bonusStrength += m.bonus;
+        spawnFloatingText(`🏆 ${m.title}! +${formatShort(m.bonus)} STR!`, canvas.width * 0.5, canvas.height * 0.16, '#ffbe0b');
+        spawnParticles(canvas.width * 0.5, canvas.height * 0.35, '#ffbe0b', 30);
+      }
+    }
+  }
+
+  // --- SIGN UP / SAVE & LEADERBOARD ---
+  function getAccounts() {
+    try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '{}'); }
+    catch { return {}; }
+  }
+
+  function setAccounts(obj) {
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(obj));
+  }
+
+  function syncSave() {
+    if (!state.username) return;
+    const accounts = getAccounts();
+    if (!accounts[state.username]) return;
+    accounts[state.username].data = {
+      theme: state.theme,
+      station: state.station,
+      stamina: state.stamina,
+      maxStamina: state.maxStamina,
+      totalReps: state.totalReps,
+      bonusStrength: state.bonusStrength,
+      claimedMilestones: [...state.claimedMilestones],
+      stats: JSON.parse(JSON.stringify(state.stats)),
+      strength: getTotalStrength()
+    };
+    setAccounts(accounts);
+  }
+
+  function openSaveModal() {
+    if (state.username) document.getElementById('saveNameInput').value = state.username;
+    document.getElementById('saveFeedback').textContent = '';
+    document.getElementById('saveModal').classList.add('open');
+  }
+
+  function closeSaveModal() {
+    document.getElementById('saveModal').classList.remove('open');
+  }
+
+  function saveOrLoadAccount() {
+    const name = document.getElementById('saveNameInput').value.trim();
+    const pin = document.getElementById('savePinInput').value.trim();
+    const fb = document.getElementById('saveFeedback');
+
+    if (name.length < 2 || pin.length < 3) {
+      fb.textContent = 'Enter a name (2+ chars) and PIN (3+ chars).';
+      return;
+    }
+
+    const accounts = getAccounts();
+    if (!accounts[name]) {
+      accounts[name] = { pin, data: null };
+      state.username = name;
+      localStorage.setItem(ACTIVE_USER_KEY, name);
+      syncSave();
+      updateAccountButton();
+      closeSaveModal();
+      spawnFloatingText(`SAVED: ${name}`, canvas.width * 0.5, canvas.height * 0.22, '#00ff88');
+      return;
+    }
+
+    if (accounts[name].pin !== pin) {
+      fb.textContent = 'Wrong PIN for this lifter name.';
+      return;
+    }
+
+    state.username = name;
+    localStorage.setItem(ACTIVE_USER_KEY, name);
+    const d = accounts[name].data;
+    if (d) {
+      state.stamina = d.stamina ?? 100;
+      state.maxStamina = d.maxStamina ?? 100;
+      state.totalReps = d.totalReps ?? 0;
+      state.bonusStrength = d.bonusStrength ?? 0;
+      state.claimedMilestones = d.claimedMilestones || [];
+      if (d.stats) {
+        for (const k of ['arms', 'chest', 'abs', 'legs', 'back']) {
+          if (d.stats[k]) state.stats[k] = { ...state.stats[k], ...d.stats[k] };
+        }
+      }
+      if (d.station && stationConfig[d.station]) selectStation(d.station);
+      if (d.theme && worldThemes[d.theme]) selectTheme(d.theme, false);
+    }
+    syncSave();
+    updateAccountButton();
+    updateHUD();
+    closeSaveModal();
+    spawnFloatingText(`LOADED: ${name}`, canvas.width * 0.5, canvas.height * 0.22, '#00f3ff');
+  }
+
+  function updateAccountButton() {
+    const btn = document.getElementById('saveAccountBtn');
+    btn.textContent = state.username ? `💾 ${state.username}` : '💾 SIGN UP / SAVE';
+  }
+
+  function openLeaderboardModal() {
+    const accounts = getAccounts();
+    const list = [
+      ...SAMPLE_PLAYERS.map(p => ({ name: p.name, strength: p.strength, me: false })),
+      ...Object.entries(accounts)
+        .filter(([n]) => n !== state.username)
+        .map(([n, acc]) => ({ name: n, strength: acc?.data?.strength || 100, me: false })),
+      { name: state.username ? `${state.username} (YOU)` : 'YOU', strength: getTotalStrength(), me: true }
+    ].sort((a, b) => b.strength - a.strength);
+
+    document.getElementById('lbModalList').innerHTML = list.slice(0, 8).map((row, i) => `
+      <div class="lb-item ${row.me ? 'me' : ''}">
+        <span><strong>#${i + 1}</strong> ${row.name} <small style="color:#94a3b8;">(${getRankInfo(row.strength).rank})</small></span>
+        <strong style="color:var(--neon-amber);">${formatShort(row.strength)} STR</strong>
+      </div>
+    `).join('');
+
+    document.getElementById('lbModal').classList.add('open');
+  }
+
+  function closeLeaderboardModal() {
+    document.getElementById('lbModal').classList.remove('open');
+  }
+
+  function selectTheme(themeKey, announce = true) {
     if (!worldThemes[themeKey]) return;
     state.theme = themeKey;
     const th = worldThemes[themeKey];
@@ -1120,7 +1478,10 @@
       btn.classList.toggle('active', btn.dataset.theme === themeKey);
     });
 
-    spawnFloatingText(`THEME: ${th.gameTitle}`, canvas.width * 0.5, canvas.height * 0.24, th.accent);
+    syncSave();
+    if (announce) {
+      spawnFloatingText(`THEME: ${th.gameTitle}`, canvas.width * 0.5, canvas.height * 0.24, th.accent);
+    }
   }
 
   const stationConfig = {
@@ -1256,6 +1617,8 @@
       state.totalReps++;
       spawnFloatingText(`+${cfg.staminaGain} STAMINA`, canvas.width * 0.5, canvas.height * 0.3, '#00ff88');
       spawnParticles(canvas.width * 0.5, canvas.height * 0.65, '#00ff88', 12);
+      checkMilestones();
+      syncSave();
       updateHUD();
       return;
     }
@@ -1279,6 +1642,8 @@
       spawnParticles(canvas.width * 0.5, canvas.height * 0.38, '#ffbe0b', 28);
     }
 
+    checkMilestones();
+    syncSave();
     updateHUD();
   }
 
@@ -1296,7 +1661,7 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.code === 'Space') {
+    if (e.code === 'Space' && !document.querySelector('.modal-backdrop.open')) {
       e.preventDefault();
       if (!e.repeat) {
         triggerRep();
@@ -1335,35 +1700,30 @@
       warn.style.display = 'none';
     }
 
-    let totalLevels = 0;
-    let totalXpBonus = 0;
-
     for (const [key, data] of Object.entries(state.stats)) {
       const pct = Math.min(100, Math.round((data.xp / data.maxXp) * 100));
       document.getElementById(`lvl-${key}`).textContent = `LVL ${data.level} (${pct}%)`;
       document.getElementById(`bar-${key}`).style.width = `${Math.max(4, pct)}%`;
-      totalLevels += data.level;
-      totalXpBonus += (data.xp / data.maxXp);
     }
 
-    const totalStrength = Math.round((totalLevels * 100) + (totalXpBonus * 90) - 400);
-    const strengthPct = Math.min(100, Math.max(3, Math.round((totalStrength / state.maxStrengthGoal) * 100)));
+    const totalStrength = getTotalStrength();
+    const { rank, next, prev } = getRankInfo(totalStrength);
+    const strengthPct = Math.min(100, Math.max(3, Math.round(((totalStrength - prev) / Math.max(1, next.strength - prev)) * 100)));
 
-    document.getElementById('overallPowerText').textContent = `${totalStrength.toLocaleString()} / ${state.maxStrengthGoal.toLocaleString()}`;
+    document.getElementById('overallPowerText').textContent = `${totalStrength.toLocaleString()} / ∞`;
     document.getElementById('overallPowerBar').style.width = `${strengthPct}%`;
     document.getElementById('overallPowerPct').textContent = `${strengthPct}%`;
 
-    document.getElementById('sideStrengthText').textContent = `${totalStrength.toLocaleString()} STR`;
+    document.getElementById('sideStrengthText').textContent = `${formatShort(totalStrength)} STR`;
     document.getElementById('sideStrengthBar').style.width = `${strengthPct}%`;
 
     document.getElementById('repCounterLabel').textContent = `REPS: ${state.totalReps}`;
 
-    let rank = 'RECRUIT';
     let physique = 'LEAN FRAME';
-    if (totalStrength >= 2500) { rank = 'CYBER-TITAN'; physique = 'OMEGA COLOSSUS'; }
-    else if (totalStrength >= 1600) { rank = 'APEX CYBORG'; physique = 'HEAVY JUGGERNAUT'; }
-    else if (totalStrength >= 900) { rank = 'CHROME ATHLETE'; physique = 'SHREDDED TITAN'; }
-    else if (totalStrength >= 400) { rank = 'IRON VANGUARD'; physique = 'TONED & MUSCULAR'; }
+    if (totalStrength >= 1000000) physique = 'GODLIKE COLOSSUS';
+    else if (totalStrength >= 100000) physique = 'MYTHIC JUGGERNAUT';
+    else if (totalStrength >= 10000) physique = 'TITAN MASS';
+    else if (totalStrength >= 3000) physique = 'CHAD PHYSIQUE';
 
     document.getElementById('rankBadge').textContent = `RANK: ${rank}`;
     document.getElementById('physiqueTierText').textContent = `PHYSIQUE: ${physique}`;
@@ -1417,7 +1777,6 @@
   }
 
   function drawPixelTree(x, floorY, trunkH, blockSize) {
-    // Trunk blocks
     ctx.fillStyle = '#78350f';
     for (let y = floorY - blockSize; y >= floorY - trunkH; y -= blockSize) {
       ctx.fillRect(x - blockSize / 2, y, blockSize, blockSize);
@@ -1425,14 +1784,12 @@
       ctx.strokeRect(x - blockSize / 2, y, blockSize, blockSize);
     }
     const topY = floorY - trunkH - blockSize;
-    // Lower foliage
     ctx.fillStyle = '#15803d';
     for (let dx = -2; dx <= 2; dx++) {
       for (let dy = -1; dy <= 0; dy++) {
         ctx.fillRect(x + dx * blockSize - blockSize / 2, topY + dy * blockSize, blockSize, blockSize);
       }
     }
-    // Upper foliage
     ctx.fillStyle = '#22c55e';
     for (let dx = -1; dx <= 1; dx++) {
       for (let dy = -3; dy <= -2; dy++) {
@@ -1454,7 +1811,6 @@
     ctx.fillRect(0, 0, w, h);
 
     if (th.pixelMode) {
-      // Minecraft voxel block grid & grass/dirt tiles
       const tile = 28;
       for (let gx = 0; gx < w; gx += tile) {
         for (let gy = 0; gy < floorY; gy += tile) {
@@ -1465,7 +1821,6 @@
           ctx.strokeRect(gx, gy, tile, tile);
         }
       }
-      // Pixel clouds & sun block
       ctx.fillStyle = '#fde047';
       ctx.fillRect(w - 76, 44, 34, 34);
       ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
@@ -1473,11 +1828,9 @@
       ctx.fillRect(w * 0.14 + 14, h * 0.2 - 10, 40, 12);
       ctx.fillRect(w * 0.68, h * 0.24, 58, 16);
 
-      // Multiple Pixel Trees & Flower Blocks
       drawPixelTree(w * 0.17, floorY, 44, 14);
       drawPixelTree(w * 0.83, floorY, 36, 12);
 
-      // Pixel flowers on floor
       [0.26, 0.74].forEach((fx, idx) => {
         const px = w * fx;
         ctx.fillStyle = '#16a34a';
@@ -1486,7 +1839,6 @@
         ctx.fillRect(px - 5, floorY - 17, 10, 6);
       });
     } else if (state.theme === 'jungle') {
-      // Lush canopy bushes, jungle trees, bamboo stalks, hanging vines & flowers
       [0.14, 0.22, 0.78, 0.86].forEach((rx) => {
         const bx = w * rx;
         ctx.fillStyle = '#166534';
@@ -1504,7 +1856,6 @@
       drawRoundTree(w * 0.19, floorY, 54, 24, '#451a03', '#15803d', '#4ade80');
       drawRoundTree(w * 0.81, floorY, 48, 22, '#451a03', '#166534', '#86efac');
 
-      // Exotic jungle flowers
       [0.25, 0.31, 0.69, 0.75].forEach((fx, i) => {
         ctx.fillStyle = i % 2 === 0 ? '#f472b6' : '#facc15';
         ctx.beginPath();
@@ -1533,7 +1884,6 @@
         ctx.fill();
       });
     } else if (state.theme === 'prehistoric') {
-      // Volcano mountain, glowing lava, prehistoric ferns/trees, rocks & ember glow
       const lavaGlow = ctx.createRadialGradient(w * 0.72, floorY - 80, 6, w * 0.72, floorY - 80, 115);
       lavaGlow.addColorStop(0, 'rgba(251, 146, 60, 0.75)');
       lavaGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
@@ -1563,7 +1913,6 @@
       ctx.lineTo(w * 0.75, floorY - 22);
       ctx.stroke();
 
-      // Prehistoric palm/fern trees & boulders
       drawRoundTree(w * 0.17, floorY, 48, 20, '#3f2e1d', '#3f6212', '#a3e635');
       drawRoundTree(w * 0.84, floorY, 40, 18, '#3f2e1d', '#365314', '#84cc16');
 
@@ -1573,7 +1922,6 @@
       ctx.arc(w * 0.76, floorY - 5, 14, Math.PI, 0);
       ctx.fill();
     } else if (state.theme === 'natural') {
-      // Bright sun, rays, pine & leafy trees, flowers & green rolling hills
       const sunGrad = ctx.createRadialGradient(w * 0.82, h * 0.18, 8, w * 0.82, h * 0.18, 125);
       sunGrad.addColorStop(0, 'rgba(254, 249, 195, 0.8)');
       sunGrad.addColorStop(1, 'rgba(254, 249, 195, 0)');
@@ -1593,7 +1941,6 @@
       ctx.arc(w * 0.74, floorY + 38, 135, Math.PI, 0);
       ctx.fill();
 
-      // Pine trees + broadleaf tree
       [0.16, 0.85].forEach(rx => {
         const tx = w * rx;
         ctx.fillStyle = '#14532d';
@@ -1612,7 +1959,6 @@
       });
       drawRoundTree(w * 0.24, floorY, 42, 18, '#5c3a21', '#16a34a', '#86efac');
 
-      // Meadow wildflowers
       [0.29, 0.34, 0.67, 0.73].forEach((fx, i) => {
         ctx.fillStyle = i % 2 === 0 ? '#fef08a' : '#fda4af';
         ctx.beginPath();
@@ -1620,7 +1966,6 @@
         ctx.fill();
       });
     } else if (state.theme === 'heaven') {
-      // Golden sunbeams, halo, celestial trees & fluffy clouds
       const haloGrad = ctx.createRadialGradient(w * 0.5, h * 0.26, 12, w * 0.5, h * 0.26, 185);
       haloGrad.addColorStop(0, 'rgba(254, 240, 138, 0.65)');
       haloGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
@@ -1633,7 +1978,6 @@
       ctx.arc(w * 0.5, h * 0.26, 48, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Golden-blossom heaven trees
       drawRoundTree(w * 0.17, floorY, 46, 20, '#eab308', 'rgba(254, 240, 138, 0.65)', '#ffffff');
       drawRoundTree(w * 0.83, floorY, 46, 20, '#eab308', 'rgba(254, 240, 138, 0.65)', '#ffffff');
 
@@ -1646,7 +1990,6 @@
       ctx.arc(w * 0.82, floorY - 10, 30, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Cyber skyline towers & grid
       ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
       ctx.fillRect(w * 0.14, floorY - 95, 34, 95);
       ctx.fillRect(w * 0.2, floorY - 68, 26, 68);
@@ -1676,7 +2019,6 @@
       }
     }
 
-    // Side Pillars with theme textures
     const pillarPositions = [w * 0.08, w * 0.92];
     pillarPositions.forEach(px => {
       ctx.fillStyle = th.pillarFill;
@@ -1722,7 +2064,6 @@
       }
     });
 
-    // Arena Sign Banner (using theme's own typography)
     const signW = Math.min(255, w * 0.68);
     const signH = 30;
     const signX = w * 0.5 - signW / 2;
@@ -1741,7 +2082,6 @@
     ctx.textAlign = 'center';
     ctx.fillText(th.signText, w * 0.5, signY + 19);
 
-    // Floor Texture
     const floorGrad = ctx.createLinearGradient(0, floorY, 0, h);
     floorGrad.addColorStop(0, th.floorTop);
     floorGrad.addColorStop(1, th.floorBot);
@@ -1851,7 +2191,6 @@
     ctx.scale(zoomOutScale, zoomOutScale);
     ctx.translate(-cx, -floorY);
 
-    // 1. TREADMILL MODE
     if (state.station === 'treadmill') {
       const tmW = 220;
       const tmX = cx - tmW / 2;
@@ -1910,10 +2249,7 @@
 
       drawLimb(hipX, hipY, hipX + stride * 36, hipY + 40, hipX + stride * 42 - 8, floorY - 24, 14 * legScale, 11 * legScale, skinColor, '#00ff88');
       drawLimb(hipX + 8, hipY - 58, hipX + 8 - stride * 28, hipY - 28, hipX + 30 - stride * 28, hipY - 20, 11 * armScale, 9 * armScale, skinColor, '#00ff88');
-    }
-
-    // 2. ABS TRAINING (Weighted Circular Mass Plates)
-    else if (state.station === 'abs') {
+    } else if (state.station === 'abs') {
       ctx.fillStyle = '#0f172a';
       ctx.strokeStyle = '#ffbe0b';
       ctx.lineWidth = 2;
@@ -1977,10 +2313,7 @@
       drawLimb(-68, -12, -55, -28, plateX, plateY, 11 * armScale, 9 * armScale, skinColor, '#ffbe0b');
 
       ctx.restore();
-    }
-
-    // 3. PUSHUP ARENA (Chest)
-    else if (state.station === 'chest') {
+    } else if (state.station === 'chest') {
       ctx.fillStyle = 'rgba(255, 0, 127, 0.12)';
       ctx.strokeStyle = '#ff007f';
       ctx.lineWidth = 2;
@@ -2032,10 +2365,7 @@
       const elbowX = shoulderX - 18 - anim * 14;
       const elbowY = (shoulderY + handY) / 2;
       drawLimb(shoulderX, shoulderY, elbowX, elbowY, handX, handY, 12 * armScale, 10 * armScale, skinColor, '#ff007f');
-    }
-
-    // 4. BACK PULL-UP TOWER
-    else if (state.station === 'back') {
+    } else if (state.station === 'back') {
       const rigTopY = floorY - 225;
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 8;
@@ -2097,10 +2427,7 @@
       const elbowY = (rigTopY + shoulderY) / 2 + anim * 10;
       drawLimb(cx - shoulderW + 4, shoulderY + 4, cx - elbowOut, elbowY, cx - gripX, rigTopY, 12 * armScale, 9 * armScale, skinColor, '#38bdf8');
       drawLimb(cx + shoulderW - 4, shoulderY + 4, cx + elbowOut, elbowY, cx + gripX, rigTopY, 12 * armScale, 9 * armScale, skinColor, '#38bdf8');
-    }
-
-    // 5. STANDING FULL-BODY STATIONS: ARMS & LEGS
-    else {
+    } else {
       const isSquat = state.station === 'legs';
       const squatDip = isSquat ? anim * 46 : 0;
 
@@ -2358,7 +2685,29 @@
     requestAnimationFrame(loop);
   }
 
-  // Initialize
+  // Restore saved user if present
+  const savedUser = localStorage.getItem(ACTIVE_USER_KEY);
+  const allAccounts = getAccounts();
+  if (savedUser && allAccounts[savedUser]) {
+    state.username = savedUser;
+    const d = allAccounts[savedUser].data;
+    if (d) {
+      state.stamina = d.stamina ?? 100;
+      state.maxStamina = d.maxStamina ?? 100;
+      state.totalReps = d.totalReps ?? 0;
+      state.bonusStrength = d.bonusStrength ?? 0;
+      state.claimedMilestones = d.claimedMilestones || [];
+      if (d.stats) {
+        for (const k of ['arms', 'chest', 'abs', 'legs', 'back']) {
+          if (d.stats[k]) state.stats[k] = { ...state.stats[k], ...d.stats[k] };
+        }
+      }
+      if (d.station && stationConfig[d.station]) selectStation(d.station);
+      if (d.theme && worldThemes[d.theme]) selectTheme(d.theme, false);
+    }
+  }
+
+  updateAccountButton();
   updateHUD();
   loop();
 </script>
